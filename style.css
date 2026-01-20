@@ -1,0 +1,311 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&display=swap');
+
+* {
+    margin: 0;
+    box-sizing: border-box;
+    user-select: none;
+}
+
+body {
+    background: linear-gradient(135deg, #1A0B2E 0%, #2D1B69 100%);
+}
+
+main {
+    background: #0F0920;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background-image: 
+        radial-gradient(circle at 10% 20%, rgba(139, 92, 246, 0.15) 0%, transparent 30%),
+        radial-gradient(circle at 90% 80%, rgba(236, 72, 153, 0.15) 0%, transparent 30%);
+    position: relative;
+}
+
+/* Decorative stars */
+main::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        radial-gradient(2px 2px at 20px 30px, #FFD700, transparent),
+        radial-gradient(2px 2px at 40px 70px, #FF6BC9, transparent),
+        radial-gradient(2px 2px at 60px 20px, #8B7CFF, transparent),
+        radial-gradient(2px 2px at 80px 50px, #6BCEFF, transparent),
+        radial-gradient(2px 2px at 90px 80px, #FFB8E7, transparent);
+    background-repeat: repeat;
+    animation: twinkle 3s infinite alternate;
+}
+
+@keyframes twinkle {
+    0% { opacity: 0.3; }
+    100% { opacity: 0.8; }
+}
+
+.title {
+    font-family: 'Comic Neue', cursive;
+    color: #FFB8E7;
+    font-size: 48px;
+    margin-bottom: 30px;
+    text-align: center;
+    text-shadow: 
+        0 0 10px #FF6BC9,
+        0 0 20px #FF6BC9,
+        3px 3px 0 #8B7CFF;
+    letter-spacing: 2px;
+    position: relative;
+    z-index: 1;
+}
+
+.title::after {
+    content: '✨';
+    position: absolute;
+    right: -40px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 28px;
+    animation: sparkle 2s infinite;
+}
+
+#header {
+    display: flex;
+    width: 320px;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 40px;
+    padding: 25px;
+    background: rgba(30, 20, 60, 0.8);
+    border-radius: 25px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+    border: 3px solid #8B7CFF;
+    position: relative;
+    z-index: 1;
+    backdrop-filter: blur(10px);
+}
+
+#header .player {
+    background: linear-gradient(145deg, #2D1B69, #1A0B2E);
+    width: 80px;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 36px;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 20px;
+    border: 4px solid #8B7CFF;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    font-family: 'Comic Neue', cursive;
+    position: relative;
+    overflow: hidden;
+}
+
+#header .player::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+    transform: translateX(-100%);
+}
+
+#header .player:hover::before {
+    animation: shine 0.8s;
+}
+
+@keyframes shine {
+    100% { transform: translateX(100%); }
+}
+
+#header .player:hover {
+    transform: translateY(-8px) scale(1.08);
+    border: 4px solid #FF6BC9;
+    box-shadow: 0 12px 25px rgba(255, 107, 201, 0.4);
+}
+
+#header .player-active {
+    background: linear-gradient(145deg, #8B7CFF, #6BCEFF);
+    border: 4px solid #FF6BC9;
+    box-shadow: 
+        0 0 15px #8B7CFF,
+        0 8px 20px rgba(255, 107, 201, 0.5);
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); box-shadow: 0 0 15px #8B7CFF, 0 8px 20px rgba(255, 107, 201, 0.5); }
+    50% { transform: scale(1.05); box-shadow: 0 0 25px #8B7CFF, 0 12px 30px rgba(255, 107, 201, 0.7); }
+}
+
+#header #xPlayerDisplay {
+    color: #FF6BC9;
+    text-shadow: 0 0 10px #FF6BC9, 2px 2px 0 #8B7CFF;
+}
+
+#header #oPlayerDisplay {
+    color: #6BCEFF;
+    text-shadow: 0 0 10px #6BCEFF, 2px 2px 0 #8B7CFF;
+}
+
+#titleHeader {
+    color: #FFB8E7;
+    font-family: 'Comic Neue', cursive;
+    font-size: 24px;
+    text-shadow: 0 0 5px #FF6BC9;
+}
+
+#board {
+    display: grid;
+    grid-template-columns: repeat(3, 95px);
+    grid-template-rows: repeat(3, 95px);
+    gap: 18px;
+    background: rgba(30, 20, 60, 0.8);
+    padding: 30px;
+    border-radius: 30px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+    border: 4px solid #8B7CFF;
+    position: relative;
+    z-index: 1;
+    backdrop-filter: blur(10px);
+}
+
+#board .cell {
+    background: linear-gradient(145deg, #2D1B69, #1A0B2E);
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 48px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    font-family: 'Comic Neue', cursive;
+    border: 3px solid #8B7CFF;
+    position: relative;
+    overflow: hidden;
+}
+
+#board .cell:hover {
+    background: linear-gradient(145deg, #3D2B89, #2D1B69);
+    transform: translateY(-5px) scale(1.05);
+    border: 3px solid #FF6BC9;
+    box-shadow: 
+        0 8px 20px rgba(0, 0, 0, 0.4),
+        0 0 15px rgba(255, 107, 201, 0.3);
+}
+
+#board .cell.x {
+    color: #FF6BC9;
+    text-shadow: 
+        0 0 15px #FF6BC9,
+        3px 3px 0 #8B7CFF;
+}
+
+#board .cell.o {
+    color: #6BCEFF;
+    text-shadow: 
+        0 0 15px #6BCEFF,
+        3px 3px 0 #8B7CFF;
+}
+
+#restartBtn {
+    margin-top: 40px;
+    width: 320px;
+    background: linear-gradient(145deg, #8B7CFF, #6BCEFF);
+    padding: 18px;
+    border: none;
+    border-radius: 25px;
+    font-weight: 700;
+    font-size: 20px;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    visibility: hidden;
+    color: white;
+    font-family: 'Comic Neue', cursive;
+    text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.3);
+    box-shadow: 
+        0 8px 0 #6B5CE7,
+        0 15px 25px rgba(0, 0, 0, 0.4);
+    position: relative;
+    z-index: 1;
+    overflow: hidden;
+    letter-spacing: 1px;
+}
+
+#restartBtn:hover {
+    background: linear-gradient(145deg, #FF6BC9, #FF8BD8);
+    transform: translateY(-5px);
+    box-shadow: 
+        0 12px 0 #FF6BC9,
+        0 20px 35px rgba(255, 107, 201, 0.4);
+}
+
+#restartBtn:active {
+    transform: translateY(3px);
+    box-shadow: 
+        0 4px 0 #FF6BC9,
+        0 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+#restartBtn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    transition: left 0.7s;
+}
+
+#restartBtn:hover::before {
+    left: 100%;
+}
+
+/* Game controller emoji */
+main::after {
+    content: '🎮';
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    font-size: 32px;
+    animation: float 3s infinite ease-in-out;
+    z-index: 0;
+    opacity: 0.5;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-10px) rotate(10deg); }
+}
+
+/* Add a glowing effect around the board */
+#board::before {
+    content: '';
+    position: absolute;
+    top: -10px;
+    left: -10px;
+    right: -10px;
+    bottom: -10px;
+    background: linear-gradient(45deg, #8B7CFF, #FF6BC9, #6BCEFF);
+    border-radius: 40px;
+    z-index: -1;
+    opacity: 0.3;
+    filter: blur(15px);
+    animation: glow 4s infinite alternate;
+}
+
+@keyframes glow {
+    0% { opacity: 0.2; }
+    100% { opacity: 0.4; }
+}
